@@ -1,0 +1,422 @@
+/*
+ * Stargazer 1.0.0 — deep red phosphor on near-black.
+ * No remote fonts, JavaScript, or plugin dependencies.
+ * Obsidian Appearance font choices take precedence over these theme defaults.
+ */
+
+body {
+  --tec-font-prose: "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --tec-font-mono: "SF Mono", "Cascadia Code", "IBM Plex Mono", Menlo, Consolas, monospace;
+  --tec-font-heading: "Chicago", var(--tec-font-mono);
+  --font-text-theme: var(--tec-font-prose);
+  --font-interface-theme: var(--tec-font-mono);
+  --font-monospace-theme: var(--tec-font-mono);
+  --font-text-size: 17px;
+  --line-height-normal: 1.65;
+  --line-height-tight: 1.3;
+  --file-line-width: 760px;
+  --heading-spacing: 1.7em;
+  --p-spacing: 1.05rem;
+  --h1-font: var(--tec-font-heading);
+  --h2-font: var(--tec-font-heading);
+  --h3-font: var(--tec-font-heading);
+  --h4-font: var(--tec-font-heading);
+  --h5-font: var(--tec-font-heading);
+  --h6-font: var(--tec-font-heading);
+  --h1-size: 2em;
+  --h2-size: 1.6em;
+  --h3-size: 1.3em;
+  --h4-size: 1.12em;
+  --h5-size: 1em;
+  --h6-size: 0.9em;
+  --h1-weight: 650;
+  --h2-weight: 600;
+  --h3-weight: 600;
+  --h4-weight: 600;
+  --h5-weight: 600;
+  --h6-weight: 600;
+  --h1-line-height: 1.2;
+  --h2-line-height: 1.25;
+  --h3-line-height: 1.3;
+  --h4-line-height: 1.35;
+  --h5-line-height: 1.4;
+  --h6-line-height: 1.4;
+  --h6-style: normal;
+  --inline-title-font: var(--tec-font-heading);
+  --inline-title-size: 2.15em;
+  --inline-title-weight: 650;
+  --inline-title-line-height: 1.2;
+  --radius-s: 2px;
+  --radius-m: 3px;
+  --radius-l: 4px;
+  --radius-xl: 6px;
+  --input-radius: 3px;
+  --tab-radius: 3px;
+  --checkbox-radius: 2px;
+  --toggle-radius: 3px;
+  --toggle-thumb-radius: 2px;
+  --button-radius: 3px;
+  --code-radius: 3px;
+  --code-size: 0.88em;
+  --code-normal: var(--text-normal);
+  --code-border-width: 1px;
+  --blockquote-border-thickness: 2px;
+  --blockquote-font-style: normal;
+  --callout-radius: 3px;
+  --callout-border-width: 1px;
+  --callout-border-opacity: 0.4;
+  --callout-title-weight: 600;
+  --table-border-width: 1px;
+  --table-header-weight: 600;
+  --table-header-size: 0.9em;
+  --tag-radius: 2px;
+  --tag-size: 0.8em;
+  --tag-border-width: 1px;
+  --nav-item-size: 12px;
+  --nav-item-weight: 450;
+  --nav-item-weight-active: 600;
+  --nav-item-padding: 7px 10px;
+  --nav-item-radius: 2px;
+  --tab-font-size: 12px;
+  --metadata-label-font-size: 0.8em;
+  --metadata-input-font-size: 0.9em;
+  --status-bar-font-size: 11px;
+  --status-bar-border-width: 1px 0 0 0;
+  --status-bar-radius: 0;
+}
+
+.theme-dark,
+.theme-light {
+  color-scheme: dark;
+  /* Adjust these to tune the phosphor without hunting through selectors. */
+  --tec-amber: #df3932;
+  --tec-bright: #f34d42;
+  --tec-orange: #e34338;
+  --tec-copper: #d04a40;
+  --tec-muted: #c94d45;
+  --tec-glow: 0 0 14px rgb(210 35 25 / 12%);
+  --tec-surface: #100404;
+  --tec-line: #451411;
+  --color-base-00: #080202;
+  --color-base-05: #0e0303;
+  --color-base-10: #150505;
+  --color-base-20: #1c0707;
+  --color-base-25: #270a09;
+  --color-base-30: #360d0c;
+  --color-base-35: #521613;
+  --color-base-40: #75231d;
+  --color-base-50: #c94d45;
+  --color-base-60: #cd4e45;
+  --color-base-70: #df3932;
+  --color-base-100: #f34d42;
+  --background-primary: #080202;
+  --background-primary-alt: #0e0303;
+  --background-secondary: #0e0303;
+  --background-secondary-alt: #050101;
+  --background-modifier-hover: rgb(219 46 37 / 8%);
+  --background-modifier-active-hover: rgb(219 46 37 / 14%);
+  --background-modifier-border: #360d0c;
+  --background-modifier-border-hover: #75231d;
+  --background-modifier-border-focus: #df3932;
+  --background-modifier-form-field: #050101;
+  --background-modifier-error: #3c0909;
+  --background-modifier-error-hover: #501110;
+  --background-modifier-success: #300c0c;
+  --background-modifier-message: #1c0707;
+  --background-modifier-cover: rgb(5 0 0 / 75%);
+  --text-normal: var(--tec-amber);
+  --text-muted: var(--tec-muted);
+  --text-faint: #b94540;
+  --text-on-accent: #100202;
+  --text-on-accent-inverted: #100202;
+  --text-accent: #e6473b;
+  --text-accent-hover: var(--tec-bright);
+  --text-error: #f14b44;
+  --text-warning: #eb4a38;
+  --text-success: #cf5046;
+  --text-selection: rgb(210 45 39 / 25%);
+  --text-highlight-bg: rgb(204 48 41 / 20%);
+  --text-highlight-bg-active: rgb(204 48 41 / 30%);
+  --caret-color: var(--tec-bright);
+  --color-accent: #df3932;
+  --color-accent-1: #e94339;
+  --color-accent-2: #f34d42;
+  --color-accent-hsl: 2, 73%, 54%;
+  --accent-h: 2;
+  --accent-s: 73%;
+  --accent-l: 54%;
+  --interactive-normal: #1c0707;
+  --interactive-hover: #290c0a;
+  --interactive-accent: #df3932;
+  --interactive-accent-hover: #f34d42;
+  --interactive-accent-hsl: 2, 73%, 54%;
+  --color-red: #f14b44;
+  --color-red-rgb: 241, 75, 68;
+  --color-orange: #e34338;
+  --color-orange-rgb: 227, 67, 56;
+  --color-yellow: #e54a39;
+  --color-yellow-rgb: 229, 74, 57;
+  --color-green: #cf5046;
+  --color-green-rgb: 207, 80, 70;
+  --color-cyan: #d64e48;
+  --color-cyan-rgb: 214, 78, 72;
+  --color-blue: #d44b40;
+  --color-blue-rgb: 212, 75, 64;
+  --color-purple: #cc4849;
+  --color-purple-rgb: 204, 72, 73;
+  --color-pink: #e14c4d;
+  --color-pink-rgb: 225, 76, 77;
+  --h1-color: var(--tec-bright);
+  --h2-color: #e9453c;
+  --h3-color: var(--tec-orange);
+  --h4-color: #dd4339;
+  --h5-color: #d9433a;
+  --h6-color: var(--tec-copper);
+  --bold-color: #ec483e;
+  --italic-color: #dc4b46;
+  --link-color: #e9453c;
+  --link-color-hover: var(--tec-bright);
+  --link-external-color: #dc4a41;
+  --link-external-color-hover: #f34e46;
+  --link-unresolved-color: #cf5049;
+  --link-unresolved-opacity: 0.8;
+  --code-background: #150505;
+  --code-comment: #c94d45;
+  --code-function: #f34d42;
+  --code-important: #e34338;
+  --code-keyword: #dc4a41;
+  --code-operator: #d34c43;
+  --code-property: #e34840;
+  --code-punctuation: #c84e48;
+  --code-string: #dc4840;
+  --code-tag: #e34338;
+  --code-value: #e44e45;
+  --graph-line: #521613;
+  --graph-node: #df3932;
+  --graph-node-focused: #f34d42;
+  --graph-node-tag: #d04a40;
+  --graph-node-attachment: #c44c42;
+}
+
+body.theme-dark,
+body.theme-light {
+  --inline-title-color: var(--tec-bright);
+  --heading-formatting: var(--text-faint);
+  --blockquote-background-color: var(--tec-surface);
+  --blockquote-border-color: var(--tec-copper);
+  --blockquote-color: var(--text-normal);
+  --hr-color: var(--tec-line);
+  --list-marker-color: var(--tec-orange);
+  --list-marker-color-hover: var(--tec-bright);
+  --list-marker-color-collapsed: var(--tec-copper);
+  --checklist-done-color: var(--text-muted);
+  --checkbox-color: var(--interactive-accent);
+  --checkbox-color-hover: var(--interactive-accent-hover);
+  --checkbox-border-color: var(--text-muted);
+  --checkbox-marker-color: var(--text-on-accent);
+  --tag-color: var(--link-color);
+  --tag-color-hover: var(--tec-bright);
+  --tag-background: var(--background-modifier-hover);
+  --tag-background-hover: var(--background-modifier-hover);
+  --tag-border-color: var(--tec-line);
+  --tag-border-color-hover: var(--text-muted);
+  --table-border-color: var(--tec-line);
+  --table-header-background: var(--tec-surface);
+  --table-header-color: var(--tec-bright);
+  --table-row-alt-background: var(--background-primary-alt);
+  --nav-item-color: var(--text-muted);
+  --nav-item-color-hover: var(--tec-bright);
+  --nav-item-color-active: var(--tec-bright);
+  --nav-item-background-active: var(--background-modifier-hover);
+  --nav-collapse-icon-color: var(--text-faint);
+  --nav-collapse-icon-color-collapsed: var(--tec-orange);
+  --tab-text-color: var(--text-muted);
+  --tab-text-color-focused-active: var(--tec-bright);
+  --tab-text-color-focused-active-current: var(--tec-bright);
+  --tab-background-active: var(--background-primary);
+  --titlebar-background: var(--background-secondary-alt);
+  --titlebar-background-focused: var(--background-secondary-alt);
+  --titlebar-text-color-focused: var(--text-muted);
+  --ribbon-background: var(--background-secondary-alt);
+  --status-bar-background: var(--background-secondary-alt);
+  --status-bar-text-color: var(--text-muted);
+  --status-bar-border-color: var(--tec-line);
+  --icon-color: var(--text-muted);
+  --icon-color-hover: var(--tec-bright);
+  --icon-color-active: var(--tec-orange);
+  --icon-color-focused: var(--tec-bright);
+  --indentation-guide-color: var(--tec-line);
+  --indentation-guide-color-active: var(--text-muted);
+  --metadata-label-text-color: var(--text-muted);
+  --metadata-input-text-color: var(--text-normal);
+  --search-result-background: var(--background-primary);
+  --embed-border-start: 2px solid var(--tec-line);
+  --embed-background: var(--tec-surface);
+  --canvas-background: var(--background-primary);
+  --scrollbar-bg: transparent;
+  --scrollbar-thumb-bg: rgb(138 39 33 / 30%);
+  --scrollbar-active-thumb-bg: rgb(138 39 33 / 55%);
+}
+
+/* Quiet hardware-like chrome; no overlay over text, images, or PDF content. */
+.workspace-tab-header.is-active {
+  box-shadow: inset 0 2px 0 var(--tec-amber);
+}
+
+.view-header-title,
+.callout-title,
+.markdown-rendered th,
+.markdown-source-view .cm-table-widget th {
+  font-family: var(--tec-font-heading);
+}
+
+.nav-folder-title,
+.metadata-property-key {
+  font-family: var(--tec-font-mono);
+}
+
+.inline-title,
+.markdown-rendered h1,
+.markdown-rendered h2,
+.markdown-source-view .cm-header-1,
+.markdown-source-view .cm-header-2 {
+  text-shadow: var(--tec-glow);
+}
+
+.markdown-rendered h1,
+.markdown-rendered h2 {
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid var(--tec-line);
+}
+
+.markdown-rendered h5,
+.markdown-rendered h6 {
+  letter-spacing: 0.055em;
+}
+
+.markdown-rendered a,
+.markdown-source-view .cm-link,
+.markdown-source-view .cm-hmd-internal-link {
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+.markdown-rendered blockquote {
+  padding: 0.6em 1.1em;
+  margin-inline: 0;
+}
+
+.markdown-rendered pre {
+  border: 1px solid var(--tec-line);
+  box-shadow: inset 2px 0 0 var(--tec-orange);
+}
+
+.markdown-rendered :not(pre) > code {
+  padding: 0.12em 0.32em;
+  border: 1px solid var(--tec-line);
+}
+
+.markdown-rendered mark {
+  color: var(--tec-bright);
+  border-radius: 1px;
+  padding-inline: 0.12em;
+}
+
+.markdown-rendered .tag,
+.markdown-source-view .cm-hashtag {
+  font-family: var(--tec-font-mono);
+}
+
+.callout {
+  --callout-color: var(--color-orange-rgb);
+}
+
+.callout[data-callout="warning"],
+.callout[data-callout="caution"],
+.callout[data-callout="attention"] {
+  --callout-color: var(--color-yellow-rgb);
+}
+
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"],
+.callout[data-callout="failure"],
+.callout[data-callout="fail"],
+.callout[data-callout="missing"] {
+  --callout-color: var(--color-red-rgb);
+}
+
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+  --callout-color: var(--color-green-rgb);
+}
+
+/* Focus remains visible when navigating with the keyboard. */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex="0"]:focus-visible {
+  outline: 2px solid var(--tec-amber);
+  outline-offset: 2px;
+}
+
+/* Optional per-note treatment: add `cssclasses: [tec-terminal]` to properties. */
+.tec-terminal {
+  --font-text: var(--tec-font-mono);
+  --font-text-theme: var(--tec-font-mono);
+  --line-height-normal: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inline-title,
+  .markdown-rendered h1,
+  .markdown-rendered h2,
+  .markdown-source-view .cm-header-1,
+  .markdown-source-view .cm-header-2 {
+    text-shadow: none;
+  }
+}
+
+@media print {
+  body.theme-dark,
+  body.theme-light {
+    --text-normal: #24180e;
+    --text-muted: #554332;
+    --text-faint: #655440;
+    --background-primary: white;
+    --background-primary-alt: white;
+    --background-secondary: white;
+    --tec-surface: #faf6ef;
+    --tec-line: #d4c4ae;
+    --tec-bright: #613206;
+    --tec-amber: #78440e;
+    --tec-orange: #994214;
+    --tec-copper: #9c3d2c;
+    --tec-glow: none;
+    --h1-color: #613206;
+    --h2-color: #78440e;
+    --h3-color: #994214;
+    --h4-color: #854c19;
+    --h5-color: #9c4a26;
+    --h6-color: #9c3d2c;
+    --bold-color: #613206;
+    --italic-color: #854c19;
+    --link-color: #78440e;
+    --link-external-color: #9c3d2c;
+    --code-background: #faf6ef;
+    --code-normal: #24180e;
+    --code-comment: #655440;
+    --code-function: #613206;
+    --code-important: #9c3d2c;
+    --code-keyword: #9c3d2c;
+    --code-operator: #78440e;
+    --code-property: #854c19;
+    --code-punctuation: #655440;
+    --code-string: #725020;
+    --code-tag: #994214;
+    --code-value: #994214;
+  }
+}

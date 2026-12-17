@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Stargazer — theme preview</title>
+  <link rel="stylesheet" href="theme.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background-secondary-alt); color: var(--text-normal); font-family: var(--font-text-theme); font-size: 17px; line-height: var(--line-height-normal); }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    button { font: inherit; cursor: pointer; }
+    .masthead { display: flex; justify-content: space-between; gap: 20px; align-items: center; padding: 22px 32px; border-bottom: 1px solid var(--tec-line); font-family: var(--tec-font-mono); }
+    .brand { color: var(--tec-bright); font-size: 15px; letter-spacing: 0.14em; }
+    .brand span { color: var(--text-muted); font-size: 11px; letter-spacing: 0.04em; margin-left: 18px; }
+    .mode-switch { background: var(--interactive-normal); color: var(--text-normal); border: 1px solid var(--tec-line); padding: 7px 12px; font-size: 11px; border-radius: 2px; }
+    .shell { display: grid; grid-template-columns: 248px minmax(0, 1fr); min-height: calc(100vh - 130px); }
+    aside { padding: 30px 20px; background: var(--background-secondary); border-right: 1px solid var(--tec-line); font: 12px/1.6 var(--tec-font-mono); }
+    .section-label { color: var(--text-faint); font-size: 10px; text-transform: uppercase; letter-spacing: 0.16em; margin: 16px 10px; }
+    .nav { display: block; color: var(--text-muted); text-decoration: none; padding: 8px 10px; margin: 2px 0; border-left: 2px solid transparent; overflow-wrap: anywhere; }
+    .nav.active { color: var(--tec-bright); background: var(--background-modifier-hover); border-left-color: var(--tec-amber); }
+    .nav:hover { color: var(--tec-bright); background: var(--background-modifier-hover); }
+    .palette { display: grid; gap: 10px; margin: 26px 10px; font-size: 10px; color: var(--text-muted); }
+    .swatch { display: inline-block; width: 10px; height: 10px; margin-right: 10px; background: var(--swatch); }
+    .sidebar-note { border-top: 1px solid var(--tec-line); margin: 36px 10px 0; padding-top: 18px; font-size: 10px; color: var(--text-muted); }
+    main { min-width: 0; background: var(--background-primary); }
+    .tabs { display: flex; gap: 20px; padding: 0 24px; height: 45px; border-bottom: 1px solid var(--tec-line); background: var(--background-secondary); font: 11px var(--tec-font-mono); color: var(--text-muted); }
+    .tab { padding: 14px 14px 10px; }
+    .tab.active { color: var(--tec-bright); border-top: 2px solid var(--tec-amber); background: var(--background-primary); }
+    .breadcrumb { padding: 20px 46px 0; font: 10px var(--tec-font-mono); color: var(--text-muted); letter-spacing: 0.03em; }
+    article { max-width: 852px; margin: auto; padding: 30px 46px 70px; overflow-wrap: anywhere; }
+    .eyebrow { font: 10px var(--tec-font-mono); letter-spacing: 0.15em; color: var(--tec-copper); margin-bottom: 20px; }
+    .inline-title { font-family: var(--inline-title-font); font-size: var(--inline-title-size); color: var(--inline-title-color); font-weight: var(--inline-title-weight); line-height: var(--inline-title-line-height); margin: 0 0 18px; letter-spacing: -0.035em; }
+    .deck { font-size: 18px; max-width: 590px; margin-bottom: 30px; }
+    .properties { display: flex; flex-wrap: wrap; gap: 8px 25px; padding: 15px 0; border-block: 1px solid var(--tec-line); font: 10px/1.6 var(--tec-font-mono); color: var(--text-muted); }
+    .properties b { color: var(--tec-amber); font-weight: 400; }
+    .markdown-rendered p { margin-block: 1.05em; }
+    .markdown-rendered h1 { font-size: var(--h1-size); color: var(--h1-color); font-weight: var(--h1-weight); }
+    .markdown-rendered h2 { font-size: var(--h2-size); color: var(--h2-color); font-weight: var(--h2-weight); }
+    .markdown-rendered h3 { font-size: var(--h3-size); color: var(--h3-color); font-weight: var(--h3-weight); }
+    .markdown-rendered h4 { font-size: var(--h4-size); color: var(--h4-color); font-weight: var(--h4-weight); }
+    .markdown-rendered h5 { font-size: var(--h5-size); color: var(--h5-color); font-weight: var(--h5-weight); }
+    .markdown-rendered h6 { font-size: var(--h6-size); color: var(--h6-color); font-weight: var(--h6-weight); }
+    .markdown-rendered :is(h1,h2,h3,h4,h5,h6) { font-family: var(--tec-font-heading); line-height: 1.3; margin-top: 1.7em; margin-bottom: 0.65em; }
+    strong { color: var(--bold-color); } em { color: var(--italic-color); }
+    a { color: var(--link-color); } a.external { color: var(--link-external-color); } a:hover { color: var(--link-color-hover); }
+    mark { background: var(--text-highlight-bg); }
+    code { font: 0.86em/1.7 var(--tec-font-mono); background: var(--code-background); color: var(--code-normal); border-radius: var(--code-radius); }
+    pre { padding: 20px 24px; background: var(--code-background); border-radius: var(--code-radius); overflow-x: auto; }
+    pre code { font-size: 13px; }
+    .comment { color: var(--code-comment); } .keyword { color: var(--code-keyword); } .function { color: var(--code-function); } .string { color: var(--code-string); }
+    blockquote { border-left: 2px solid var(--blockquote-border-color); background: var(--blockquote-background-color); }
+    blockquote p { margin: 0.4em 0 !important; }
+    .tasks { list-style: none; padding: 0; } .tasks li { margin: 10px 0; display: flex; gap: 12px; align-items: baseline; }
+    input[type=checkbox] { accent-color: var(--interactive-accent); margin: 0; }
+    .done { text-decoration: line-through; color: var(--text-muted); }
+    table { width: 100%; border-collapse: collapse; margin-block: 25px; font-size: 14px; }
+    th, td { padding: 11px 14px; border: 1px solid var(--table-border-color); text-align: left; }
+    th { font-size: 11px; background: var(--table-header-background); color: var(--table-header-color); }
+    .callout { padding: 15px 20px; background: rgba(var(--callout-color), 0.08); border: 1px solid rgba(var(--callout-color), 0.4); border-left: 2px solid rgb(var(--callout-color)); margin-block: 20px; border-radius: 3px; }
+    .callout-title { color: rgb(var(--callout-color)); font-size: 12px; margin-bottom: 7px; }
+    .callout-content { font-size: 14px; }
+    .tag { padding: 4px 7px; font-size: 11px; background: var(--tag-background); border: 1px solid var(--tag-border-color); text-decoration: none; }
+    .footer { position: sticky; bottom: 0; display: flex; justify-content: space-between; gap: 12px; padding: 9px 24px; background: var(--status-bar-background); border-top: 1px solid var(--tec-line); color: var(--text-muted); font: 10px var(--tec-font-mono); }
+    .led { color: var(--tec-orange); }
+    .specimen { border-top: 1px solid var(--tec-line); margin-top: 40px; padding-top: 20px; }
+    @media (max-width: 850px) { .shell { grid-template-columns: 185px minmax(0, 1fr); } article { padding: 30px 28px 60px; } .brand span { display: none; } aside { padding-inline: 12px; } }
+    @media (max-width: 620px) { .shell { grid-template-columns: 1fr; } aside { display: none; } .masthead { padding: 18px 22px; } .inline-title { font-size: 1.85em; } article { padding-inline: 22px; } .breadcrumb { padding-left: 22px; } .footer { font-size: 9px; padding-inline: 14px; } .tabs { gap: 5px; padding-inline: 8px; } }
+  </style>
+</head>
+<body class="theme-dark">
+  <header class="masthead"><div class="brand">STARGAZER <span>PERSONAL KNOWLEDGE TERMINAL</span></div></header>
+  <div class="shell">
+    <aside aria-label="Preview navigation">
+      <div class="section-label">Workspace / 01</div>
+      <a class="nav active" href="#quiet">▸ The quiet terminal</a>
+      <a class="nav" href="#notes">&nbsp; Notes from the console</a>
+      <a class="nav" href="#console">&nbsp; Console output</a>
+      <a class="nav" href="#specimen">&nbsp; Heading specimen</a>
+      <div class="section-label" style="margin-top:42px">Phosphor channels</div>
+      <div class="palette">
+        <div><i class="swatch" style="--swatch:#df3932"></i>01 / DEEP RED</div>
+        <div><i class="swatch" style="--swatch:#f34d42"></i>02 / BRIGHT PHOSPHOR</div>
+        <div><i class="swatch" style="--swatch:#e34338"></i>03 / SCARLET</div>
+        <div><i class="swatch" style="--swatch:#d04a40"></i>04 / OXIDE RED</div>
+      </div>
+      <p class="sidebar-note">Proportional prose.<br>Chicago headings.<br>A warm place to think.<br><br>THEME PREVIEW / v1.0</p>
+    </aside>
+    <main>
+      <div class="tabs"><div class="tab active">The quiet terminal</div><div class="tab">+ New thought</div></div>
+      <div class="breadcrumb">VAULT / NOTES / THE QUIET TERMINAL</div>
+      <article class="markdown-rendered" id="quiet">
+        <div class="eyebrow">RED PHOSPHOR · QUIET FOCUS</div>
+        <div class="inline-title">The quiet terminal</div>
+        <p class="deck">A deep red screen, a clear thought, and a little room to work.</p>
+        <div class="properties"><span>status&nbsp; <b>Ready</b></span><span>mode&nbsp; <b>Reflect &amp; write</b></span><span>signal&nbsp; <b>Warm</b></span></div>
+        <h2 id="notes">Notes from the console</h2>
+        <p>Deep red carries the words. <strong>Brighter phosphor</strong> brings a thought into focus; <em>a warmer inflection</em> adds a little texture. The screen stays quiet enough for a long evening of reading.</p>
+        <p>Proportional text lets a paragraph breathe. Chicago headings and monospace <code>inline code</code> keep the rhythm of an old terminal. Follow an <a href="#console">internal connection</a>, or step out through an <a class="external" href="https://obsidian.md">external link ↗</a>.</p>
+        <h3>A warmer spectrum</h3>
+        <blockquote><p>A good screen should help the words settle, not compete with them.</p></blockquote>
+        <ul class="tasks"><li><input type="checkbox" aria-label="Follow the thread of an idea"><span>Follow the thread of an idea.</span></li><li><input type="checkbox" aria-label="Leave a useful note for tomorrow"><span>Leave a useful note for tomorrow.</span></li><li><input type="checkbox" checked aria-label="Find the right shade of red"><span class="done">Find the right shade of red.</span></li></ul>
+        <h4 id="console">Console output</h4>
+        <pre><code><span class="comment"># A small pool of phosphor light</span>
+<span class="keyword">def</span> <span class="function">illuminate</span>(note: str) -&gt; str:
+    <span class="keyword">return</span> <span class="string">f"READY &gt; {note}"</span>
+
+<span class="function">print</span>(illuminate(<span class="string">"A place to think"</span>))</code></pre>
+        <table><thead><tr><th>CHANNEL</th><th>TONE</th><th>PURPOSE</th></tr></thead><tbody><tr><td>01</td><td>Deep red</td><td>Reading and writing</td></tr><tr><td>02</td><td>Bright phosphor</td><td>Titles and focus</td></tr><tr><td>03</td><td>Oxide red</td><td>Links and signals</td></tr></tbody></table>
+        <div class="callout" data-callout="note"><div class="callout-title">ⓘ SYSTEM READY</div><div class="callout-content">Notes, code, and ideas share the same warm spectrum.</div></div>
+        <div class="callout" data-callout="danger"><div class="callout-title">⚠ CHECK CONNECTION</div><div class="callout-content">Oxide red marks the point that needs a second look.</div></div>
+        <p><a class="tag" href="#quiet">#terminal</a> <a class="tag" href="#quiet">#stargazer</a> &nbsp; <mark>A thought worth keeping.</mark></p>
+        <section class="specimen" id="specimen" aria-label="All six heading levels">
+          <div class="eyebrow">TYPE SPECIMEN / SIX LEVELS</div>
+          <h1>Heading 01 / Phosphor</h1><h2>Heading 02 / Crimson</h2><h3>Heading 03 / Scarlet</h3><h4>Heading 04 / Carmine</h4><h5>Heading 05 / Brick red</h5><h6>Heading 06 / Red earth</h6>
+          <p>Æ, Ø, Å · æ, ø, å · 0123456789 · &amp; / → &gt; _</p>
+        </section>
+      </article>
+    </main>
+  </div>
+  <footer class="footer"><span><span class="led">●</span> SYSTEM READY</span><span>STARGAZER / LOCAL THEME PREVIEW</span><span>UTF-8 · 80 COL SPIRIT</span></footer>
+</body>
+</html>

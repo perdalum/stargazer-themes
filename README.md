@@ -4,6 +4,8 @@ Stargazer is a collection of themes for working at night. The palette pairs
 near-black backgrounds with deep red panels and warm highlights. Each theme
 lives in its own directory. The [changelog](CHANGELOG.md) covers the collection.
 
+Jump to [JetBrains](#jetbrains) or [Obsidian](#obsidian).
+
 ## JetBrains
 
 [Stargazer for JetBrains](stargazer-jetbrains/) bundles an IDE theme and a
@@ -53,3 +55,39 @@ zip -X Stargazer.jar META-INF/plugin.xml Stargazer.theme.json Stargazer.xml
   Darcula and includes specific rules for HTML, CSS, and JavaScript.
 - [META-INF/plugin.xml](stargazer-jetbrains/META-INF/plugin.xml) registers the
   theme and declares the plugin version and minimum IDE build.
+
+## Obsidian
+
+[Stargazer for Obsidian](stargazer-obsidian/) **1.0.0** requires Obsidian
+**1.6.0** or later. It uses deep red text on a near-black background in both
+light and dark mode. Prose uses a proportional font, while the interface and
+code use monospace. Headings use Chicago when installed and fall back to the
+monospace font.
+
+![Stargazer preview showing a note with Chicago headings, links, and code](stargazer-obsidian/preview.jpg)
+
+Open [preview.html](stargazer-obsidian/preview.html) locally in a browser to
+see how the theme looks with the fonts on your system.
+
+### Install
+
+1. Create a folder named `.obsidian/themes/Stargazer/` in your vault.
+2. Copy [manifest.json](stargazer-obsidian/manifest.json) and
+   [theme.css](stargazer-obsidian/theme.css) into that folder.
+3. Open **Settings → Appearance → Themes** in Obsidian and select
+   **Stargazer**. If it doesn't appear, reopen the vault.
+
+### Use monospace for a single note
+
+Add `tec-terminal` to the note's `cssclasses` property to switch its body
+text to monospace and tighten the line spacing.
+
+```yaml
+---
+cssclasses: [tec-terminal]
+---
+```
+
+## License
+
+The collection is available under the [MIT License](LICENSE).
