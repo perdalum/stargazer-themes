@@ -1,0 +1,12 @@
+<idea-plugin>
+  <id>local.stargazer.theme</id>
+  <name>Stargazer</name>
+  <version>1.0.1</version>
+  <vendor>Stargazer</vendor>
+  <description>A night theme with ember-red controls, warm syntax colors and a near-black editor.</description>
+  <idea-version since-build="241"/>
+  <depends>com.intellij.modules.platform</depends>
+  <extensions defaultExtensionNs="com.intellij">
+    <themeProvider id="3f7e7af2-6549-4a71-907a-9987273062e2" path="/Stargazer.theme.json"/>
+  </extensions>
+</idea-plugin>
