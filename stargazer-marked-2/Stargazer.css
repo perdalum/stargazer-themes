@@ -1,0 +1,335 @@
+/*
+This document has been created with Marked.app <https://markedapp.com>
+Content is property of the document author
+Please leave this notice in place, along with any additional credits below.
+---
+Title: Stargazer
+Author: Per Møldrup-Dalum
+URL: https://github.com/perdalum/stargazer-themes
+Description: Deep red phosphor on near-black for night work.
+Fonts: [SF Pro Text, SF Mono, Chicago]
+Note: Chicago is optional; falls back to monospace.
+---
+*/
+
+/* Stargazer for Marked 2 — 1.0.0
+ * Adapted from Stargazer for Obsidian 1.0.0 (MIT).
+ * Native fonts only; no external resources.
+ */
+
+:root {
+  color-scheme: dark;
+  --tec-font-prose: "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+  --tec-font-mono: "SF Mono", "Cascadia Code", "IBM Plex Mono", Menlo, Consolas, monospace;
+  --tec-font-heading: "Chicago", var(--tec-font-mono);
+  --tec-font-size: 17px;
+  --tec-line-height: 1.65;
+  --tec-width: 760px;
+  --tec-bg: #080202;
+  --tec-bg-alt: #0e0303;
+  --tec-surface: #100404;
+  --tec-code-bg: #150505;
+  --tec-line: #451411;
+  --tec-amber: #df3932;
+  --tec-bright: #f34d42;
+  --tec-orange: #e34338;
+  --tec-copper: #d04a40;
+  --tec-muted: #c94d45;
+  --tec-glow: 0 0 14px rgb(210 35 25 / 12%);
+  --tec-text: var(--tec-amber);
+  --tec-h2: #e9453c;
+  --tec-h4: #dd4339;
+  --tec-h5: #d9433a;
+  --tec-bold: #ec483e;
+  --tec-italic: #dc4b46;
+  --tec-link: #e9453c;
+  --tec-link-visited: #dc4a41;
+  --tec-selection: rgb(210 45 39 / 25%);
+  --tec-highlight: rgb(204 48 41 / 20%);
+  --tec-comment: #c94d45;
+  --tec-function: #f34d42;
+  --tec-keyword: #dc4a41;
+  --tec-operator: #d34c43;
+  --tec-property: #e34840;
+  --tec-punctuation: #c84e48;
+  --tec-string: #dc4840;
+  --tec-value: #e44e45;
+}
+
+html, body {
+  background: var(--tec-bg);
+  color: var(--tec-text);
+}
+body {
+  margin: 0;
+  font-family: var(--tec-font-prose);
+  font-size: var(--tec-font-size);
+  line-height: var(--tec-line-height);
+  -webkit-font-smoothing: antialiased;
+}
+#wrapper {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: calc(var(--tec-width) + 64px);
+  margin: 0 auto;
+  padding: 32px 32px 64px;
+  color: var(--tec-text);
+  background: var(--tec-bg);
+  overflow-wrap: break-word;
+  font-family: var(--tec-font-prose);
+  line-height: var(--tec-line-height);
+}
+#wrapper p, #wrapper ul, #wrapper ol, #wrapper dl,
+#wrapper blockquote, #wrapper pre, #wrapper table, #wrapper figure {
+  margin: 0 0 1.05rem;
+}
+#wrapper h1, #wrapper h2, #wrapper h3,
+#wrapper h4, #wrapper h5, #wrapper h6 {
+  font-family: var(--tec-font-heading);
+  margin: 1.7em 0 .6em;
+  font-weight: 600;
+  break-after: avoid;
+}
+#wrapper h1 { font-size: 2em; font-weight: 650; line-height: 1.2; color: var(--tec-bright); }
+#wrapper h2 { font-size: 1.6em; line-height: 1.25; color: var(--tec-h2); }
+#wrapper h3 { font-size: 1.3em; line-height: 1.3; color: var(--tec-orange); }
+#wrapper h4 { font-size: 1.12em; line-height: 1.35; color: var(--tec-h4); }
+#wrapper h5 { font-size: 1em; line-height: 1.4; color: var(--tec-h5); }
+#wrapper h6 { font-size: .9em; line-height: 1.4; color: var(--tec-copper); }
+#wrapper h1, #wrapper h2 {
+  padding-bottom: .35em;
+  border-bottom: 1px solid var(--tec-line);
+  text-shadow: var(--tec-glow);
+}
+#wrapper h5, #wrapper h6 { letter-spacing: .055em; }
+#wrapper > :first-child { margin-top: 0; }
+#wrapper strong, #wrapper b { color: var(--tec-bold); font-weight: 700; }
+#wrapper em, #wrapper i { color: var(--tec-italic); }
+#wrapper a {
+  color: var(--tec-link);
+  text-decoration: underline;
+  text-underline-offset: .2em;
+  text-decoration-thickness: 1px;
+}
+#wrapper a:visited { color: var(--tec-link-visited); }
+#wrapper a:hover { color: var(--tec-bright); }
+#wrapper a:focus-visible { outline: 2px solid var(--tec-amber); outline-offset: 2px; }
+::selection { color: var(--tec-bright); background: var(--tec-selection); }
+
+#wrapper blockquote {
+  border-left: 2px solid var(--tec-copper);
+  background: var(--tec-surface);
+  color: var(--tec-text);
+  padding: .6em 1.1em;
+  margin-inline: 0;
+}
+#wrapper blockquote > :last-child { margin-bottom: 0; }
+#wrapper hr {
+  height: 0;
+  border: 0;
+  border-top: 1px solid var(--tec-line);
+  margin: 2em 0;
+}
+#wrapper ul, #wrapper ol { padding-left: 1.5em; }
+#wrapper li { margin: .2em 0; }
+#wrapper li::marker { color: var(--tec-orange); }
+#wrapper li > ul, #wrapper li > ol { margin-bottom: 0; }
+#wrapper input[type="checkbox"] { accent-color: var(--tec-amber); }
+#wrapper .task-list-item { list-style-type: none; }
+#wrapper .task-list-item input { margin-left: -1.35em; margin-right: .4em; }
+#wrapper dt { color: var(--tec-bright); font-weight: 600; }
+#wrapper dd { margin: 0 0 .6em 1.5em; }
+#wrapper mark {
+  color: var(--tec-bright);
+  background: var(--tec-highlight);
+  border-radius: 1px;
+  padding-inline: .12em;
+}
+
+#wrapper code, #wrapper pre, #wrapper kbd, #wrapper samp {
+  font-family: var(--tec-font-mono);
+  font-variant-ligatures: none;
+  color: var(--tec-text);
+}
+#wrapper code, #wrapper kbd, #wrapper samp { font-size: .88em; }
+#wrapper :not(pre) > code, #wrapper kbd {
+  background: var(--tec-code-bg);
+  border: 1px solid var(--tec-line);
+  border-radius: 3px;
+  padding: .12em .32em;
+}
+#wrapper pre {
+  font-size: .88em;
+  line-height: 1.55;
+  background: var(--tec-code-bg);
+  border: 1px solid var(--tec-line);
+  box-shadow: inset 2px 0 0 var(--tec-orange);
+  border-radius: 3px;
+  padding: 1em 1.1em;
+  white-space: pre;
+  overflow-x: auto;
+  overflow-wrap: normal;
+  tab-size: 4;
+}
+#wrapper pre code, #wrapper pre tt {
+  font-size: inherit;
+  color: var(--tec-text);
+  border: 0;
+  padding: 0;
+  background: transparent;
+  white-space: inherit;
+}
+
+/* Highlight.js, Prism and Pygments: preserve the Obsidian phosphor palette. */
+#wrapper .hljs-comment, #wrapper .hljs-quote,
+#wrapper .token.comment, #wrapper .token.prolog, #wrapper .token.doctype,
+#wrapper pre .c, #wrapper pre .c1, #wrapper pre .cm, #wrapper pre .cp {
+  color: var(--tec-comment); font-style: italic;
+}
+#wrapper .hljs-keyword, #wrapper .hljs-selector-tag,
+#wrapper .token.keyword, #wrapper pre .k, #wrapper pre .kd, #wrapper pre .kn {
+  color: var(--tec-keyword); font-weight: 600;
+}
+#wrapper .hljs-title, #wrapper .hljs-function,
+#wrapper .token.function, #wrapper pre .nf, #wrapper pre .nc {
+  color: var(--tec-function);
+}
+#wrapper .hljs-string, #wrapper .hljs-regexp,
+#wrapper .token.string, #wrapper .token.attr-value,
+#wrapper pre .s, #wrapper pre .s1, #wrapper pre .s2, #wrapper pre .sr {
+  color: var(--tec-string);
+}
+#wrapper .hljs-number, #wrapper .hljs-literal,
+#wrapper .token.number, #wrapper .token.boolean,
+#wrapper pre .m, #wrapper pre .mi, #wrapper pre .mf {
+  color: var(--tec-value);
+}
+#wrapper .hljs-attr, #wrapper .hljs-attribute,
+#wrapper .token.property, #wrapper .token.attr-name, #wrapper pre .na {
+  color: var(--tec-property);
+}
+#wrapper .hljs-operator, #wrapper .token.operator, #wrapper pre .o {
+  color: var(--tec-operator);
+}
+#wrapper .hljs-punctuation, #wrapper .token.punctuation, #wrapper pre .p {
+  color: var(--tec-punctuation);
+}
+#wrapper .hljs-tag, #wrapper .token.tag, #wrapper pre .nt {
+  color: var(--tec-orange);
+}
+
+/* Tables, figures and footnotes. */
+#wrapper table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+#wrapper th, #wrapper td {
+  border: 1px solid var(--tec-line);
+  padding: .5em .7em;
+  vertical-align: top;
+}
+#wrapper th {
+  font-family: var(--tec-font-heading);
+  font-size: .9em;
+  font-weight: 600;
+  color: var(--tec-bright);
+  background: var(--tec-surface);
+}
+#wrapper tbody tr:nth-child(even) { background: var(--tec-bg-alt); }
+#wrapper img, #wrapper svg { max-width: 100%; }
+#wrapper img { height: auto; }
+#wrapper figcaption, #wrapper caption {
+  color: var(--tec-muted);
+  font-size: .85em;
+  text-align: center;
+}
+#wrapper sup, #wrapper sub, #wrapper a.footnote {
+  font-size: .75em; line-height: 0; position: relative;
+}
+#wrapper sup, #wrapper a.footnote { vertical-align: super; }
+#wrapper sub { vertical-align: sub; }
+#wrapper .footnotes {
+  color: var(--tec-muted);
+  border-top: 1px solid var(--tec-line);
+  margin-top: 2em;
+  padding-top: 1em;
+  font-size: .85em;
+}
+#wrapper .footnotes p { display: inline; }
+#wrapper #mkreplaced-toc {
+  background: var(--tec-surface);
+  border: 1px solid var(--tec-line);
+  padding: 1em 1.25em;
+  border-radius: 3px;
+}
+
+/* Marked's alternate preview modes. Stargazer is always red at night. */
+@media screen {
+  body.inverted, body.inverted #wrapper {
+    background: var(--tec-bg) !important;
+    color: var(--tec-text);
+  }
+  body.inverted #wrapper a { color: var(--tec-link); }
+  body.inverted #wrapper a:hover { color: var(--tec-bright); }
+}
+body.poetry #wrapper pre {
+  background: transparent; border: 0; box-shadow: none;
+}
+body.poetry #wrapper pre code {
+  font-family: var(--tec-font-prose);
+  font-style: italic;
+  font-size: 1.05em;
+  line-height: 1.65;
+  white-space: pre-wrap;
+}
+body.tec-terminal #wrapper, #wrapper.tec-terminal, #wrapper .tec-terminal {
+  font-family: var(--tec-font-mono);
+  line-height: 1.55;
+}
+@media (max-width: 600px) {
+  #wrapper { padding: 20px 18px 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #wrapper h1, #wrapper h2 { text-shadow: none; }
+}
+
+/* Same paper palette as the Obsidian theme. */
+@media print {
+  :root {
+    color-scheme: light;
+    --tec-bg: #ffffff;
+    --tec-bg-alt: #ffffff;
+    --tec-surface: #faf6ef;
+    --tec-code-bg: #faf6ef;
+    --tec-line: #d4c4ae;
+    --tec-text: #24180e;
+    --tec-muted: #554332;
+    --tec-bright: #613206;
+    --tec-amber: #78440e;
+    --tec-orange: #994214;
+    --tec-copper: #9c3d2c;
+    --tec-h2: #78440e;
+    --tec-h4: #854c19;
+    --tec-h5: #9c4a26;
+    --tec-bold: #613206;
+    --tec-italic: #854c19;
+    --tec-link: #78440e;
+    --tec-link-visited: #9c3d2c;
+    --tec-glow: none;
+    --tec-highlight: #faf6ef;
+    --tec-comment: #655440;
+    --tec-function: #613206;
+    --tec-keyword: #9c3d2c;
+    --tec-operator: #78440e;
+    --tec-property: #854c19;
+    --tec-punctuation: #655440;
+    --tec-string: #725020;
+    --tec-value: #994214;
+  }
+  body { font-size: 11pt; }
+  #wrapper { width: auto; max-width: none; margin: 0; padding: 0; }
+  #wrapper pre { white-space: pre-wrap; overflow-wrap: anywhere; overflow: visible; box-shadow: none; }
+  #wrapper tr, #wrapper img, #wrapper figure { break-inside: avoid; }
+  #wrapper thead { display: table-header-group; }
+}
